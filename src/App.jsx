@@ -371,13 +371,50 @@ function buildCaption(set, d) {
     else if (isBuenPrecio) tag = "✅ BUEN PRECIO";
   }
 
+  const editorialMessages = {
+    "🔥 NUEVO MÍNIMO": [
+      "Si lo tenías en la mira, este es un gran momento para comprarlo.",
+      "De los mejores precios que hemos registrado para este set.",
+      "Ahora sí, este precio merece toda tu atención.",
+      "Si estabas esperando una buena oferta, aquí tienes una.",
+      "Este es el tipo de precio por el que vale la pena esperar."
+    ],
+    "💥 CAÍDA FUERTE": [
+      "Una bajada importante que vale la pena aprovechar.",
+      "No está en su mínimo, pero el precio está bastante interesante.",
+      "Si lo estabas siguiendo, échale un ojo a esta bajada.",
+      "Una buena oportunidad para conseguirlo por menos.",
+      "Este precio ya empieza a ponerse interesante."
+    ],
+    "✅ BUEN PRECIO": [
+      "No es su mínimo, pero sigue siendo una buena compra.",
+      "Un precio razonable si ya estabas pensando en conseguirlo.",
+      "Está por debajo de su promedio. Nada mal.",
+      "No es una oferta espectacular, pero sí una buena oportunidad.",
+      "Si lo querías para tu colección, vale la pena considerarlo."
+    ]
+  };
+
+  const messages = editorialMessages[tag] || [];
+  const messageKey = `${set.sku || set.id || set.name}-${price}-${tag}`;
+  const messageSeed = [...messageKey].reduce(
+    (total, char) => total + char.charCodeAt(0),
+    0
+  );
+
+  const editorialLine = messages.length
+    ? messages[messageSeed % messages.length]
+    : null;
+
+  
   const shareCta =
     tag === "🔥 NUEVO MÍNIMO"
       ? "Si conoces a alguien que estaba esperando este set, se lo puedes pasar."
       : null;
 
-  const extras = [
+   const extras = [
     tag || null,
+    editorialLine || null,
     set.avg90
       ? `📊 Prom 90d Amazon: ${fmtPrice(set.avg90)}${diffVsAvg != null ? ` (-${diffVsAvg}%)` : ""}`
       : null,
