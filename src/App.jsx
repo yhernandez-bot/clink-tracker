@@ -315,6 +315,46 @@ function evaluateExternalDeal(set, d) {
   };
 }
 
+// SEMAFORO CLINK - VALORACION EDITORIAL
+function getClinkSignal(tag) {
+  const signals = {
+    "🔥 NUEVO MÍNIMO": {
+      level: "green",
+      priority: 3,
+      label: "🟢 COMPRA RECOMENDADA"
+    },
+    "💥 CAÍDA FUERTE": {
+      level: "yellow",
+      priority: 2,
+      label: "🟡 BUENA OPORTUNIDAD"
+    },
+    "✅ BUEN PRECIO": {
+      level: "blue",
+      priority: 1,
+      label: "🔵 PRECIO INTERESANTE"
+    },
+
+    // Ofertas externas: comparacion contra Amazon
+    "🔥 NUEVO MÍNIMO VS AMAZON": {
+      level: "yellow",
+      priority: 2,
+      label: "🟡 BUENA OPORTUNIDAD"
+    },
+    "💥 CAÍDA FUERTE VS AMAZON": {
+      level: "yellow",
+      priority: 2,
+      label: "🟡 BUENA OPORTUNIDAD"
+    },
+    "✅ MEJOR QUE AMAZON": {
+      level: "blue",
+      priority: 1,
+      label: "🔵 PRECIO INTERESANTE"
+    }
+  };
+
+  return signals[tag] || null;
+}
+
 
 function buildCaption(set, d) {
   const externalEval = evaluateExternalDeal(set, d);
