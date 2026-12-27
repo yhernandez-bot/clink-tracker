@@ -458,8 +458,11 @@ function buildCaption(set, d) {
     tag || null,
     editorialLine || null,
     set.avg90
-      ? `📊 Prom 90d Amazon: ${fmtPrice(set.avg90)}${diffVsAvg != null ? ` (-${diffVsAvg}%)` : ""}`
-      : null,
+  ? `📊 ${diffVsAvg != null
+      ? `${Math.abs(diffVsAvg)}% ${diffVsAvg >= 0 ? "por debajo" : "por encima"} del promedio de 90 días de Amazon`
+      : "Promedio de 90 días de Amazon"
+    } (${fmtPrice(set.avg90)})`
+  : null,
     set.min90
       ? `📉 Mín Amazon registrado: ${fmtPrice(set.min90)}`
       : null,
