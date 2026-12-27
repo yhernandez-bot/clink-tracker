@@ -452,7 +452,9 @@ function buildCaption(set, d) {
       ? "Si conoces a alguien que estaba esperando este set, se lo puedes pasar."
       : null;
 
+   const clinkSignal = getClinkSignal(tag);
    const extras = [
+    clinkSignal?.label || null,
     tag || null,
     editorialLine || null,
     set.avg90
