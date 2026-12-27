@@ -368,13 +368,13 @@ function buildCaption(set, d) {
     : (trackedUrl(set, d) || "");
 
   const line2 = [
-    fmtPrice(price),
-    useExternal
-      ? `🏪 ${String(set.externalStore || "").toUpperCase()}`
-      : (pct != null && pct > 0 ? `${discountBadge(pct)} -${pct}%` : null)
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  `💰 ${fmtPrice(price)}`,
+  useExternal
+    ? `🏪 ${String(set.externalStore || "").toUpperCase()}`
+    : (pct != null && pct > 0 ? `${pct}% de descuento` : null)
+]
+  .filter(Boolean)
+  .join(" · ");
 
   const diffVsAvg = (set.avg90 && price)
     ? Math.round(((set.avg90 - price) / set.avg90) * 100)
@@ -446,12 +446,6 @@ function buildCaption(set, d) {
     ? messages[messageSeed % messages.length]
     : null;
 
-  
-  const shareCta =
-    tag === "🔥 NUEVO MÍNIMO"
-      ? "Si conoces a alguien que estaba esperando este set, se lo puedes pasar."
-      : null;
-
    const clinkSignal = getClinkSignal(tag);
    const extras = [
     clinkSignal?.label || null,
@@ -473,7 +467,7 @@ function buildCaption(set, d) {
     useExternal && set.externalNote
       ? `🏷️ ${set.externalNote}`
       : null,
-    shareCta
+    
   ].filter(Boolean);
 
   return {
